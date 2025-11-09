@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>Allow Bluetooth for Whoop HR tracking.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Allow microphone for voice logging.</string>
+    <key>NSUserNotificationsUsageDescription</key>
+    <string>Allow notifications for daily reminders.</string>
+    <key>NSHealthShareUsageDescription</key>
+    <string>Access health data for HR and BP tracking.</string>
+    <key>NSHealthUpdateUsageDescription</key>
+    <string>Update health data if needed.</string>
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <true/>
+        <key>NSExceptionDomains</key>
+        <dict>
+            <key>connect.garmin.com</key>
+            <dict>
+                <key>NSIncludesSubdomains</key>
+                <true/>
+                <key>NSExceptionAllowsInsecureHTTPLoads</key>
+                <true/>
+            </dict>
+        </dict>
+    </dict>
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLName</key>
+            <string>longevitytracker</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>longevitytracker</string>
+            </array>
+        </dict>
+    </array>
+</dict>
+</plist>
