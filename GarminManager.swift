@@ -170,7 +170,7 @@ class GarminManager: ObservableObject {
     }
 }
 
-KeychainHelper.swift
+// MARK: - KeychainHelper
 import Security
 
 struct KeychainHelper {
@@ -184,7 +184,7 @@ struct KeychainHelper {
         SecItemDelete(query as CFDictionary)
         SecItemAdd(query as CFDictionary, nil)
     }
-    
+
     static func load(key: String) -> String? {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
@@ -199,107 +199,3 @@ struct KeychainHelper {
         return string
     }
 }
-
-README.md
-# LongevityTracker
-
-Standalone iOS app for tracking the 52-week longevity protocol. Deploy from GitHub: clone, open in Xcode, build for iPhone 16.
-
-- Register for Garmin API at developer.garmin.com for client_id.
-
-.gitignore
-# Xcode
-.DS_Store
-*.xcodeproj/project.xcworkspace/xcuserdata/
-*.xcodeproj/xcuserdata/
-*.xcscmblueprint
-*.playground
-build/
-DerivedData/
-*.moved-aside
-*.pbxuser
-!default.pbxuser
-*.mode1v3
-!default.mode1v3
-*.mode2v3
-!default.mode2v3
-*.perspectivev3
-!default.perspectivev3
-xcuserdata/
-
-# Swift Package Manager
-.swiftpm/
-Package.resolved
-
-# CocoaPods
-Pods/
-Podfile.lock
-
-# Carthage
-Carthage/
-
-# fastlane
-fastlane/report.xml
-fastlane/Preview.html
-fastlane/screenshots
-fastlane/test_output
-
-# Other
-*.swp
-*.rsync
-~*
-*.bak
-*.backup
-*.orig
-*.patch
-*.rej
-*.tmp
-Thumbs.db
-.DS_Store
-.Apple*
-*.app
-*.dSYM
-*.framework
-*.mode1
-*.mode1v3
-*.mode2
-*.mode2v3
-*.moved-aside
-*.pbxuser
-*.perspective
-*.perspectivev3
-*~
-*.pyc
-*.pyo
-*.rej
-*.xcscmblueprint
-*.xccheckout
-*.xcodeproj/*
-*.xcworkspace/*
- xcuserdata/*
-build/
-DerivedData/
-Pods/
-UserInterfaceState.xcuserstate
-iOSInjectionProject/
-node_modules/
-yarn-error.log
-*.log
-
-# Temp files
-*~
-*.swp
-*.tmp
-
-# OS X
-.DS_Store
-.AppleDouble
-.LSOverride
-Icon
-
-# Directories
-_UpgradeReport_Files/
-Backup/
-ExportOptions.plist
-fastlane/
-test_output/

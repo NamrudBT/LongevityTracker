@@ -7,7 +7,7 @@ struct ContentView: View {
                 .tabItem { Label("Home", systemImage: "house") }
             WorkoutsView()
                 .tabItem { Label("Workouts", systemImage: "figure.walk") }
-            ProgressView()
+            LongevityProgressView()
                 .tabItem { Label("Progress", systemImage: "chart.bar") }
             SettingsView()
                 .tabItem { Label("Settings", systemImage: "gear") }

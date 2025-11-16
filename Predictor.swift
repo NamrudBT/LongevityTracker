@@ -1,48 +1,27 @@
-import CoreML
+import Foundation
 
 class Predictor {
-    let model: LinearRegressor
-    
-    init() {
-        let config = MLModelConfiguration()
-        do {
-            model = try LinearRegressor(configuration: config)
-        } catch {
-            fatalError("Failed to load model: \(error)")
-        }
-    }
-    
-    func predictStrengthGain(weeks: Double, currentProgress: Double) -> Double {
-        let input = LinearRegressorInput(weeks: weeks, currentProgress: currentProgress)
-        do {
-            let output = try model.prediction(input: input)
-            return output.gain
-        } catch {
-            print("Prediction error: \(error)")
-            return 0
-        }
-    }
-}
+    // Simple linear regression predictor
+    // This provides a fallback implementation until a proper ML model is trained
 
-@objc class LinearRegressorInput: NSObject, MLFeatureProvider {
-    var weeks: Double
-    var currentProgress: Double
-    
-    init(weeks: Double, currentProgress: Double) {
-        self.weeks = weeks
-        self.currentProgress = currentProgress
+    func predictStrengthGain(weeks: Double, currentProgress: Double) -> Double {
+        // Simple linear model: gain = baseGainPerWeek * weeks + progressMultiplier * currentProgress
+        // These coefficients can be tuned based on actual training data
+        let baseGainPerWeek = 0.5  // Expected 0.5% gain per week
+        let progressMultiplier = 0.02  // 2% of current progress contributes to future gain
+
+        let predictedGain = (baseGainPerWeek * weeks) + (progressMultiplier * currentProgress)
+        return max(0, predictedGain)  // Ensure non-negative prediction
     }
-    
-    var featureNames: Set<String> {
-        return ["weeks", "currentProgress"]
+
+    func predictFutureWeight(weeks: Double, currentWeight: Double, avgGainPerWeek: Double) -> Double {
+        // Predict future weight based on current trajectory
+        return currentWeight + (avgGainPerWeek * weeks)
     }
-    
-    func featureValue(for featureName: String) -> MLFeatureValue? {
-        if featureName == "weeks" {
-            return MLFeatureValue(double: weeks)
-        } else if featureName == "currentProgress" {
-            return MLFeatureValue(double: currentProgress)
-        }
-        return nil
+
+    func estimateOneRepMax(weight: Double, reps: Int) -> Double {
+        // Epley formula: 1RM = weight * (1 + reps/30)
+        guard reps > 0 && reps < 30 else { return weight }
+        return weight * (1 + Double(reps) / 30.0)
     }
 }
